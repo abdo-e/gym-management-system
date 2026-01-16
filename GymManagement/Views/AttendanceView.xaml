@@ -1,0 +1,199 @@
+<UserControl x:Class="GymManagement.Views.AttendanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Main Content -->
+        <Grid Grid.Column="0" Margin="0,0,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <TextBlock Grid.Row="0" Text="Attendance" Style="{StaticResource SectionHeaderStyle}" FontSize="28"/>
+
+            <!-- Quick Check-in -->
+            <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Grid.Column="0"
+                             Text="{Binding MemberIdInput, UpdateSourceTrigger=PropertyChanged}"
+                             materialDesign:HintAssist.Hint="Enter Member ID or Phone to Check In"
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             Margin="0,0,16,0"/>
+
+                    <Button Grid.Column="1" Command="{Binding CheckInByIdCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Login" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="Check In" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Column="2" Command="{Binding CheckOutCommand}"
+                            Style="{StaticResource MaterialDesignOutlinedButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Logout" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="Check Out" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Filter Options -->
+            <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,0,0,16" Padding="16">
+                <StackPanel Orientation="Horizontal">
+                    <ComboBox ItemsSource="{Binding FilterOptions}"
+                              SelectedItem="{Binding FilterOption}"
+                              materialDesign:HintAssist.Hint="Filter"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                              Width="150" Margin="0,0,16,0"/>
+
+                    <DatePicker SelectedDate="{Binding FilterStartDate}"
+                                materialDesign:HintAssist.Hint="Start"
+                                Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                Width="140" Margin="0,0,8,0"
+                                Visibility="{Binding IsCustomRange, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                    <DatePicker SelectedDate="{Binding FilterEndDate}"
+                                materialDesign:HintAssist.Hint="End"
+                                Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                Width="140" Margin="0,0,16,0"
+                                Visibility="{Binding IsCustomRange, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                    <Button Command="{Binding FilterCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Content="Apply Filter"
+                            Visibility="{Binding IsCustomRange, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Attendance DataGrid -->
+            <Border Grid.Row="3" Style="{StaticResource CardStyle}" Padding="0">
+                <DataGrid ItemsSource="{Binding FilteredAttendance}"
+                          SelectedItem="{Binding SelectedAttendance}"
+                          Style="{StaticResource ModernDataGridStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Member" Binding="{Binding Member.FullName}" Width="*"/>
+                        <DataGridTextColumn Header="Date" Binding="{Binding CheckInTime, StringFormat='{}{0:MMM dd, yyyy}'}" Width="100"/>
+                        <DataGridTextColumn Header="Check In" Binding="{Binding CheckInTime, StringFormat='{}{0:hh:mm tt}'}" Width="90"/>
+                        <DataGridTemplateColumn Header="Check Out" Width="90">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="{Binding CheckOutTime, StringFormat='{}{0:hh:mm tt}'}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding CheckOutTime}" Value="{x:Null}">
+                                                        <Setter Property="Text" Value="Still In"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource InfoBrush}"/>
+                                                        <Setter Property="FontWeight" Value="Medium"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Actions" Width="60">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            Style="{StaticResource MaterialDesignIconButton}" ToolTip="Delete"
+                                            Foreground="{StaticResource DangerBrush}">
+                                        <materialDesign:PackIcon Kind="Delete" Width="18" Height="18"/>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+
+        <!-- Right Panel -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Quick Check-in by Member -->
+            <Border Grid.Row="0" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Quick Check-in" FontSize="18" FontWeight="Medium" Margin="0,0,0,16"/>
+
+                    <ComboBox ItemsSource="{Binding ActiveMembers}"
+                              SelectedItem="{Binding SelectedMember}"
+                              DisplayMemberPath="FullName"
+                              materialDesign:HintAssist.Hint="Select Member"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                              Margin="0,0,0,16"/>
+
+                    <Button Command="{Binding CheckInCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            IsEnabled="{Binding SelectedMember, Converter={StaticResource NullToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Login" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="Check In" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Today's Attendance -->
+            <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBlock Text="Today's Attendance" FontSize="16" FontWeight="Medium"/>
+                        <TextBlock Text="{Binding TodayAttendance.Count, StringFormat=' ({0})'}"
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+
+                    <ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding TodayAttendance}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource BackgroundBrush}" 
+                                            BorderThickness="0,0,0,1" Padding="4,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding Member.FullName}" 
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding DisplayText}"
+                                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

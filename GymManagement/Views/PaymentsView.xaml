@@ -1,0 +1,202 @@
+<UserControl x:Class="GymManagement.Views.PaymentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="350"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Main Content -->
+        <Grid Grid.Column="0" Margin="0,0,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <TextBlock Grid.Row="0" Text="Payments" Style="{StaticResource SectionHeaderStyle}" FontSize="28"/>
+
+            <!-- Date Filter -->
+            <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="16" Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal">
+                    <DatePicker SelectedDate="{Binding StartDate}"
+                                materialDesign:HintAssist.Hint="Start Date"
+                                Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                Width="150" Margin="0,0,16,0"/>
+                    <DatePicker SelectedDate="{Binding EndDate}"
+                                materialDesign:HintAssist.Hint="End Date"
+                                Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                Width="150" Margin="0,0,16,0"/>
+                    <Button Command="{Binding SearchCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Content="Filter"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Payments DataGrid -->
+            <Border Grid.Row="2" Style="{StaticResource CardStyle}" Padding="0">
+                <DataGrid ItemsSource="{Binding Payments}"
+                          SelectedItem="{Binding SelectedPayment}"
+                          Style="{StaticResource ModernDataGridStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Member" Binding="{Binding Member.FullName}" Width="*"/>
+                        <DataGridTextColumn Header="Amount" Binding="{Binding Amount, StringFormat='${0:F2}'}" Width="100"/>
+                        <DataGridTextColumn Header="Date" Binding="{Binding PaymentDate, StringFormat='{}{0:MMM dd, yyyy}'}" Width="120"/>
+                        <DataGridTextColumn Header="Method" Binding="{Binding PaymentMethod}" Width="100"/>
+                        <DataGridTemplateColumn Header="Actions" Width="60">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            Style="{StaticResource MaterialDesignIconButton}" ToolTip="Delete"
+                                            Foreground="{StaticResource DangerBrush}">
+                                        <materialDesign:PackIcon Kind="Delete" Width="18" Height="18"/>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+
+        <!-- Right Panel - Member Selection & Payment -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- New Payment Section -->
+            <Border Grid.Row="0" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Record Payment" FontSize="18" FontWeight="Medium" Margin="0,0,0,16"/>
+
+                    <ComboBox ItemsSource="{Binding Members}"
+                              SelectedItem="{Binding SelectedMember}"
+                              DisplayMemberPath="FullName"
+                              materialDesign:HintAssist.Hint="Select Member"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                              Margin="0,0,0,16"/>
+
+                    <Button Command="{Binding StartRecordPaymentCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Content="New Payment"
+                            IsEnabled="{Binding SelectedMember, Converter={StaticResource NullToVisibilityConverter}}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Member Payment History -->
+            <Border Grid.Row="1" Style="{StaticResource CardStyle}" 
+                    Visibility="{Binding SelectedMember, Converter={StaticResource NullToVisibilityConverter}}">
+                <StackPanel>
+                    <TextBlock Text="Payment History" FontSize="16" FontWeight="Medium" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding SelectedMember.FullName}" FontWeight="Medium" 
+                               Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,16"/>
+
+                    <ItemsControl ItemsSource="{Binding MemberPaymentHistory}" MaxHeight="300">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource BackgroundBrush}" 
+                                        BorderThickness="0,0,0,1" Padding="4,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding PaymentDate, StringFormat='{}{0:MMM dd, yyyy}'}" 
+                                                       FontWeight="Medium"/>
+                                            <TextBlock Text="{Binding PaymentMethod}" 
+                                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Amount, StringFormat='${0:F2}'}"
+                                                   FontWeight="Bold" Foreground="{StaticResource SuccessBrush}"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Unpaid Members -->
+            <Border Grid.Row="2" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Unpaid/Expired" FontSize="16" FontWeight="Medium" Margin="0,0,0,16"/>
+                    <ItemsControl ItemsSource="{Binding UnpaidMembers}" MaxHeight="200">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Command="{Binding DataContext.ShowMemberHistoryCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource MaterialDesignFlatButton}"
+                                        HorizontalContentAlignment="Stretch" Padding="8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding FullName}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding PaymentStatus}"
+                                                   Foreground="{Binding PaymentStatus, Converter={StaticResource PaymentStatusToColorConverter}}"
+                                                   FontWeight="Medium"/>
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Record Payment Dialog -->
+        <materialDesign:DialogHost Grid.ColumnSpan="2" IsOpen="{Binding IsRecordingPayment}" CloseOnClickAway="False">
+            <materialDesign:DialogHost.DialogContent>
+                <Border Padding="24" MinWidth="400">
+                    <StackPanel>
+                        <TextBlock Text="Record Payment" FontSize="20" FontWeight="Medium" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding SelectedMember.FullName}" 
+                                   Foreground="{StaticResource PrimaryBrush}" FontWeight="Medium" Margin="0,0,0,24"/>
+
+                        <TextBox Text="{Binding NewPaymentAmount, UpdateSourceTrigger=PropertyChanged}"
+                                 materialDesign:HintAssist.Hint="Amount ($)"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 Margin="0,0,0,16"/>
+
+                        <ComboBox ItemsSource="{Binding PaymentMethods}"
+                                  SelectedItem="{Binding NewPaymentMethod}"
+                                  materialDesign:HintAssist.Hint="Payment Method"
+                                  Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                                  Margin="0,0,0,16"/>
+
+                        <ComboBox ItemsSource="{Binding MembershipPlans}"
+                                  SelectedValue="{Binding RenewalPlanId}"
+                                  SelectedValuePath="Id"
+                                  DisplayMemberPath="DisplayText"
+                                  materialDesign:HintAssist.Hint="Renewal Plan (Optional)"
+                                  Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                                  Margin="0,0,0,16"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Command="{Binding CancelRecordCommand}" 
+                                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                                    Content="Cancel" Margin="0,0,8,0"/>
+                            <Button Command="{Binding RecordPaymentCommand}" 
+                                    Style="{StaticResource MaterialDesignRaisedButton}"
+                                    Content="Record Payment"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </materialDesign:DialogHost.DialogContent>
+        </materialDesign:DialogHost>
+    </Grid>
+</UserControl>

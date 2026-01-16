@@ -1,0 +1,175 @@
+<Window x:Class="GymManagement.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:viewmodels="clr-namespace:GymManagement.ViewModels"
+        mc:Ignorable="d"
+        Title="Gym Management System" 
+        Height="800" Width="1280"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="14"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <Grid>
+        <!-- Login View -->
+        <Grid x:Name="LoginGrid" 
+              Visibility="{Binding IsLoggedIn, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#00897B" Offset="0"/>
+                    <GradientStop Color="#004D40" Offset="1"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <Border VerticalAlignment="Center" HorizontalAlignment="Center"
+                    Background="White" CornerRadius="16" Padding="48"
+                    MinWidth="400">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.3"/>
+                </Border.Effect>
+
+                <StackPanel x:Name="LoginPanel">
+                    <!-- Logo/Title -->
+                    <materialDesign:PackIcon Kind="Dumbbell" Width="64" Height="64" 
+                                             Foreground="{StaticResource PrimaryBrush}"
+                                             HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                    <TextBlock Text="Gym Management" FontSize="28" FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                    <TextBlock Text="Sign in to continue" FontSize="14"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               HorizontalAlignment="Center" Margin="0,0,0,32"/>
+
+                    <!-- Username -->
+                    <TextBox x:Name="UsernameTextBox"
+                             materialDesign:HintAssist.Hint="Username"
+                             materialDesign:HintAssist.IsFloating="True"
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             Margin="0,0,0,16"/>
+
+                    <!-- Password -->
+                    <PasswordBox x:Name="PasswordBox"
+                                 materialDesign:HintAssist.Hint="Password"
+                                 materialDesign:HintAssist.IsFloating="True"
+                                 Style="{StaticResource MaterialDesignOutlinedPasswordBox}"
+                                 Margin="0,0,0,8"/>
+
+                    <!-- Error Message -->
+                    <TextBlock x:Name="ErrorTextBlock" 
+                               Foreground="{StaticResource DangerBrush}"
+                               TextWrapping="Wrap" Margin="0,0,0,16"
+                               HorizontalAlignment="Center"/>
+
+                    <!-- Login Button -->
+                    <Button x:Name="LoginButton" Content="SIGN IN" 
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Height="48" FontSize="16"
+                            Click="LoginButton_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Main Application View -->
+        <Grid Visibility="{Binding IsLoggedIn, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border Grid.Column="0" Background="{StaticResource PrimaryDarkBrush}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Header -->
+                    <StackPanel Grid.Row="0" Margin="16,24,16,24">
+                        <materialDesign:PackIcon Kind="Dumbbell" Width="48" Height="48" 
+                                                 Foreground="White" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Gym Manager" FontSize="20" FontWeight="Bold"
+                                   Foreground="White" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                    </StackPanel>
+
+                    <!-- Navigation -->
+                    <StackPanel Grid.Row="1">
+                        <Button Command="{Binding NavigateToDashboardCommand}" 
+                                Style="{StaticResource SidebarButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ViewDashboard" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToMembersCommand}" 
+                                Style="{StaticResource SidebarButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="AccountGroup" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="Members" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToPlansCommand}" 
+                                Style="{StaticResource SidebarButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="CardAccountDetails" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="Membership Plans" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToPaymentsCommand}" 
+                                Style="{StaticResource SidebarButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="CreditCard" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="Payments" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToAttendanceCommand}" 
+                                Style="{StaticResource SidebarButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ClipboardCheck" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="Attendance" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToAdminsCommand}" 
+                                Style="{StaticResource SidebarButtonStyle}"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ShieldAccount" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="Admin Users" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- User Info & Logout -->
+                    <Border Grid.Row="2" BorderBrush="White" BorderThickness="0,1,0,0" Opacity="0.3" Margin="16,0"/>
+                    <StackPanel Grid.Row="2" Margin="16">
+                        <TextBlock Text="{Binding CurrentUserName}" Foreground="White" FontWeight="Medium"/>
+                        <TextBlock Text="{Binding CurrentUserRole}" Foreground="White" Opacity="0.7" FontSize="12"/>
+                        <Button Content="Sign Out" Command="{Binding LogoutCommand}" 
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Foreground="White" BorderBrush="White"
+                                Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Content Area -->
+            <Border Grid.Column="1" Padding="24">
+                <ContentControl Content="{Binding CurrentView}" />
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
