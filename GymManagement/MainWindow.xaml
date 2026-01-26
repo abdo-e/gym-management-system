@@ -24,8 +24,8 @@
               Visibility="{Binding IsLoggedIn, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#00897B" Offset="0"/>
-                    <GradientStop Color="#004D40" Offset="1"/>
+                    <GradientStop Color="#1E293B" Offset="0"/>
+                    <GradientStop Color="#0F172A" Offset="1"/>
                 </LinearGradientBrush>
             </Grid.Background>
 
@@ -154,15 +154,23 @@
                     </StackPanel>
 
                     <!-- User Info & Logout -->
-                    <Border Grid.Row="2" BorderBrush="White" BorderThickness="0,1,0,0" Opacity="0.3" Margin="16,0"/>
-                    <StackPanel Grid.Row="2" Margin="16">
-                        <TextBlock Text="{Binding CurrentUserName}" Foreground="White" FontWeight="Medium"/>
-                        <TextBlock Text="{Binding CurrentUserRole}" Foreground="White" Opacity="0.7" FontSize="12"/>
-                        <Button Content="Sign Out" Command="{Binding LogoutCommand}" 
-                                Style="{StaticResource MaterialDesignOutlinedButton}"
-                                Foreground="White" BorderBrush="White"
-                                Margin="0,12,0,0"/>
-                    </StackPanel>
+                    <Border Grid.Row="2" BorderBrush="White" BorderThickness="0,1,0,0" Opacity="0.1" Margin="16,0"/>
+                    <Grid Grid.Row="2" Margin="16,16,16,24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding CurrentUserName}" Foreground="White" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock Text="{Binding CurrentUserRole}" Foreground="White" Opacity="0.6" FontSize="11"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Command="{Binding LogoutCommand}" 
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                Foreground="White" Opacity="0.8"
+                                ToolTip="Sign Out">
+                            <materialDesign:PackIcon Kind="Logout" Width="20" Height="20"/>
+                        </Button>
+                    </Grid>
                 </Grid>
             </Border>
 

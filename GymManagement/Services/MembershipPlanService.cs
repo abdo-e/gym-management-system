@@ -21,6 +21,7 @@ namespace GymManagement.Services
         public IEnumerable<MembershipPlan> GetAll()
         {
             return _context.MembershipPlans
+                .AsEnumerable()
                 .OrderBy(p => p.DurationDays)
                 .ThenBy(p => p.Price)
                 .ToList();
@@ -30,6 +31,7 @@ namespace GymManagement.Services
         {
             return _context.MembershipPlans
                 .Where(p => p.IsActive)
+                .AsEnumerable()
                 .OrderBy(p => p.DurationDays)
                 .ThenBy(p => p.Price)
                 .ToList();

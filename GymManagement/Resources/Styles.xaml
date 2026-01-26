@@ -9,13 +9,13 @@
     <converters:PaymentStatusToColorConverter x:Key="PaymentStatusToColorConverter" />
 
     <!-- Color Palette -->
-    <Color x:Key="PrimaryColor">#00897B</Color>
-    <Color x:Key="PrimaryDarkColor">#00695C</Color>
-    <Color x:Key="AccentColor">#C6FF00</Color>
-    <Color x:Key="BackgroundColor">#F5F5F5</Color>
+    <Color x:Key="PrimaryColor">#0F172A</Color>
+    <Color x:Key="PrimaryDarkColor">#020617</Color>
+    <Color x:Key="AccentColor">#06B6D4</Color>
+    <Color x:Key="BackgroundColor">#F8FAFC</Color>
     <Color x:Key="SurfaceColor">#FFFFFF</Color>
-    <Color x:Key="TextPrimaryColor">#212121</Color>
-    <Color x:Key="TextSecondaryColor">#757575</Color>
+    <Color x:Key="TextPrimaryColor">#1E293B</Color>
+    <Color x:Key="TextSecondaryColor">#64748B</Color>
     
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
     <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDarkColor}" />
@@ -26,29 +26,43 @@
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
 
     <!-- Status Colors -->
-    <SolidColorBrush x:Key="SuccessBrush" Color="#4CAF50" />
-    <SolidColorBrush x:Key="WarningBrush" Color="#FF9800" />
-    <SolidColorBrush x:Key="DangerBrush" Color="#F44336" />
-    <SolidColorBrush x:Key="InfoBrush" Color="#2196F3" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#10B981" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#F59E0B" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#EF4444" />
+    <SolidColorBrush x:Key="InfoBrush" Color="#3B82F6" />
 
     <!-- Sidebar Button Style -->
     <Style x:Key="SidebarButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
-        <Setter Property="Height" Value="48" />
-        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Height" Value="50" />
+        <Setter Property="Padding" Value="24,0" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Foreground" Value="#CBD5E1" />
         <Setter Property="FontSize" Value="14" />
+        <Setter Property="Margin" Value="8,2" />
+        <Style.Resources>
+            <Style TargetType="Border">
+                <Setter Property="CornerRadius" Value="8"/>
+            </Style>
+        </Style.Resources>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#1E293B" />
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <!-- Card Style -->
     <Style x:Key="CardStyle" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
-        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="CornerRadius" Value="12" />
         <Setter Property="Padding" Value="16" />
         <Setter Property="Margin" Value="8" />
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="#E2E8F0"/>
         <Setter Property="Effect">
             <Setter.Value>
-                <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.15" />
+                <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.05" Color="Black" />
             </Setter.Value>
         </Setter>
     </Style>

@@ -24,51 +24,46 @@
             <UniformGrid Rows="1" Columns="4" Margin="0,0,0,24">
                 <!-- Active Members -->
                 <Border Style="{StaticResource StatCardStyle}">
-                    <StackPanel>
-                        <materialDesign:PackIcon Kind="AccountGroup" Width="32" Height="32" 
-                                                 Foreground="{StaticResource InfoBrush}"/>
-                        <TextBlock Text="Active Members" Foreground="{StaticResource TextSecondaryBrush}" 
-                                   Margin="0,8,0,4"/>
-                        <TextBlock Text="{Binding ActiveMemberCount}" FontSize="32" FontWeight="Bold"
-                                   Foreground="{StaticResource TextPrimaryBrush}"/>
-                    </StackPanel>
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Active Members" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium"/>
+                            <TextBlock Text="{Binding ActiveMemberCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4"/>
+                        </StackPanel>
+                        <materialDesign:PackIcon Kind="AccountGroup" Width="24" Height="24" Foreground="{StaticResource InfoBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.8"/>
+                    </Grid>
                 </Border>
 
                 <!-- Today's Check-ins -->
                 <Border Style="{StaticResource StatCardStyle}">
-                    <StackPanel>
-                        <materialDesign:PackIcon Kind="ClipboardCheck" Width="32" Height="32" 
-                                                 Foreground="{StaticResource SuccessBrush}"/>
-                        <TextBlock Text="Today's Check-ins" Foreground="{StaticResource TextSecondaryBrush}" 
-                                   Margin="0,8,0,4"/>
-                        <TextBlock Text="{Binding TodayCheckInsCount}" FontSize="32" FontWeight="Bold"
-                                   Foreground="{StaticResource TextPrimaryBrush}"/>
-                    </StackPanel>
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Today's Check-ins" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium"/>
+                            <TextBlock Text="{Binding TodayCheckInsCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4"/>
+                        </StackPanel>
+                        <materialDesign:PackIcon Kind="ClipboardCheck" Width="24" Height="24" Foreground="{StaticResource SuccessBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.8"/>
+                    </Grid>
                 </Border>
 
                 <!-- Monthly Revenue -->
                 <Border Style="{StaticResource StatCardStyle}">
-                    <StackPanel>
-                        <materialDesign:PackIcon Kind="CurrencyUsd" Width="32" Height="32" 
-                                                 Foreground="{StaticResource SuccessBrush}"/>
-                        <TextBlock Text="Monthly Revenue" Foreground="{StaticResource TextSecondaryBrush}" 
-                                   Margin="0,8,0,4"/>
-                        <TextBlock Text="{Binding MonthlyRevenue, StringFormat='${0:N2}'}" 
-                                   FontSize="32" FontWeight="Bold"
-                                   Foreground="{StaticResource TextPrimaryBrush}"/>
-                    </StackPanel>
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Monthly Revenue" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium"/>
+                            <TextBlock Text="{Binding MonthlyRevenue, StringFormat='${0:N0}'}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4"/>
+                        </StackPanel>
+                        <materialDesign:PackIcon Kind="CurrencyUsd" Width="24" Height="24" Foreground="{StaticResource SuccessBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.8"/>
+                    </Grid>
                 </Border>
 
                 <!-- Expiring Soon -->
                 <Border Style="{StaticResource StatCardStyle}">
-                    <StackPanel>
-                        <materialDesign:PackIcon Kind="AlertCircle" Width="32" Height="32" 
-                                                 Foreground="{StaticResource WarningBrush}"/>
-                        <TextBlock Text="Expiring Soon" Foreground="{StaticResource TextSecondaryBrush}" 
-                                   Margin="0,8,0,4"/>
-                        <TextBlock Text="{Binding ExpiringMembersCount}" FontSize="32" FontWeight="Bold"
-                                   Foreground="{StaticResource WarningBrush}"/>
-                    </StackPanel>
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Expiring Soon" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium"/>
+                            <TextBlock Text="{Binding ExpiringMembersCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource WarningBrush}" Margin="0,4"/>
+                        </StackPanel>
+                        <materialDesign:PackIcon Kind="AlertCircle" Width="24" Height="24" Foreground="{StaticResource WarningBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.8"/>
+                    </Grid>
                 </Border>
             </UniformGrid>
 
