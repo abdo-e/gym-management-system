@@ -143,6 +143,14 @@
                             </StackPanel>
                         </Button>
 
+                        <Button Command="{Binding NavigateToProgressCommand}" 
+                                Style="{StaticResource SidebarButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ChartLine" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="Progress Tracking" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
                         <Button Command="{Binding NavigateToAdminsCommand}" 
                                 Style="{StaticResource SidebarButtonStyle}"
                                 Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibilityConverter}}">

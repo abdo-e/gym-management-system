@@ -1,0 +1,150 @@
+<UserControl x:Class="GymManagement.Views.ProgressTrackingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+    
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Member Progress Tracking" Style="{StaticResource SectionHeaderStyle}" FontSize="28"/>
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                    <ComboBox Width="300" ItemsSource="{Binding Members}" 
+                              SelectedItem="{Binding SelectedMember}"
+                              DisplayMemberPath="FullName"
+                              materialDesign:HintAssist.Hint="Select Member"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Button Grid.Column="1" Command="{Binding AddCommand}" 
+                    Style="{StaticResource MaterialDesignRaisedButton}"
+                    VerticalAlignment="Bottom">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="Plus" Margin="0,0,8,0"/>
+                    <TextBlock Text="Add Measurement"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="300"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Charts Row -->
+            <Grid Grid.Row="0" Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <materialDesign:Card Grid.Column="0" Margin="0,0,12,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Weight Trend (kg)" FontWeight="Medium" Margin="0,0,0,16"/>
+                        <lvc:CartesianChart Series="{Binding WeightSeries}" XAxes="{Binding XAxes}" Height="200"/>
+                    </StackPanel>
+                </materialDesign:Card>
+
+                <materialDesign:Card Grid.Column="1" Margin="12,0,0,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Body Fat % Trend" FontWeight="Medium" Margin="0,0,0,16"/>
+                        <lvc:CartesianChart Series="{Binding BodyFatSeries}" XAxes="{Binding XAxes}" Height="200"/>
+                    </StackPanel>
+                </materialDesign:Card>
+            </Grid>
+
+            <!-- History Grid -->
+            <materialDesign:Card Grid.Row="1" Padding="0">
+                <DataGrid ItemsSource="{Binding Measurements}" 
+                          SelectedItem="{Binding SelectedMeasurement}"
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          Style="{StaticResource MaterialDesignDataGrid}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat='{}{0:yyyy-MM-dd}'}" Width="Auto"/>
+                        <DataGridTextColumn Header="Weight (kg)" Binding="{Binding Weight}" Width="Auto"/>
+                        <DataGridTextColumn Header="Body Fat %" Binding="{Binding BodyFatPercentage}" Width="Auto"/>
+                        <DataGridTextColumn Header="Chest" Binding="{Binding Chest}" Width="Auto"/>
+                        <DataGridTextColumn Header="Waist" Binding="{Binding Waist}" Width="Auto"/>
+                        <DataGridTextColumn Header="Hips" Binding="{Binding Hips}" Width="Auto"/>
+                        <DataGridTextColumn Header="Actions" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                Style="{StaticResource MaterialDesignIconButton}" Width="30" Height="30">
+                                            <materialDesign:PackIcon Kind="Edit" Width="16"/>
+                                        </Button>
+                                        <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                Style="{StaticResource MaterialDesignIconButton}" Foreground="Red" Width="30" Height="30">
+                                            <materialDesign:PackIcon Kind="Delete" Width="16"/>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </materialDesign:Card>
+        </Grid>
+
+        <!-- Add/Edit Overlay -->
+        <Border Grid.RowSpan="2" Background="#80000000" Visibility="{Binding IsEditing, Converter={StaticResource BoolToVisibilityConverter}}">
+            <materialDesign:Card Width="500" Padding="24" VerticalAlignment="Center">
+                <ScrollViewer MaxHeight="600">
+                    <StackPanel>
+                        <TextBlock Text="{Binding EditingMeasurement.Id, Converter={StaticResource IdToTitleConverter}, ConverterParameter='Measurement'}" 
+                                   FontSize="20" FontWeight="Bold" Margin="0,0,0,16"/>
+                        
+                        <DatePicker SelectedDate="{Binding EditingMeasurement.Date}" materialDesign:HintAssist.Hint="Date" Margin="0,0,0,16" Style="{StaticResource MaterialDesignOutlinedDatePicker}"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="{Binding EditingMeasurement.Weight}" materialDesign:HintAssist.Hint="Weight (kg)" Margin="0,0,8,16" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            <TextBox Grid.Column="1" Text="{Binding EditingMeasurement.BodyFatPercentage}" materialDesign:HintAssist.Hint="Body Fat %" Margin="8,0,0,16" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                        </Grid>
+
+                        <TextBlock Text="Circumferences (cm)" FontWeight="Medium" Margin="0,8,0,8"/>
+                        <UniformGrid Columns="2">
+                            <TextBox Text="{Binding EditingMeasurement.Chest}" materialDesign:HintAssist.Hint="Chest" Margin="0,0,8,16" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            <TextBox Text="{Binding EditingMeasurement.Waist}" materialDesign:HintAssist.Hint="Waist" Margin="8,0,0,16" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            <TextBox Text="{Binding EditingMeasurement.Hips}" materialDesign:HintAssist.Hint="Hips" Margin="0,0,8,16" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            <TextBox Text="{Binding EditingMeasurement.LeftArm}" materialDesign:HintAssist.Hint="Left Arm" Margin="8,0,0,16" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            <TextBox Text="{Binding EditingMeasurement.RightArm}" materialDesign:HintAssist.Hint="Right Arm" Margin="0,0,8,16" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                            <TextBox Text="{Binding EditingMeasurement.LeftThigh}" materialDesign:HintAssist.Hint="Left Thigh" Margin="8,0,0,16" Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                        </UniformGrid>
+
+                        <TextBox Text="{Binding EditingMeasurement.Notes}" materialDesign:HintAssist.Hint="Notes" Margin="0,0,0,24" Style="{StaticResource MaterialDesignOutlinedTextBox}" AcceptsReturn="True" Height="60"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Command="{Binding CancelCommand}" Style="{StaticResource MaterialDesignFlatButton}" Margin="0,0,16,0">CANCEL</Button>
+                            <Button Command="{Binding SaveCommand}">SAVE</Button>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </materialDesign:Card>
+        </Border>
+    </Grid>
+</UserControl>

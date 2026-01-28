@@ -18,6 +18,7 @@ namespace GymManagement.Data
         public DbSet<Payment> Payments { get; set; } = null!;
         public DbSet<Attendance> Attendances { get; set; } = null!;
         public DbSet<Admin> Admins { get; set; } = null!;
+        public DbSet<MemberMeasurement> MemberMeasurements { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -67,6 +68,17 @@ namespace GymManagement.Data
             modelBuilder.Entity<Admin>(entity =>
             {
                 entity.HasIndex(a => a.Username).IsUnique();
+            });
+
+            // Configure MemberMeasurement entity
+            modelBuilder.Entity<MemberMeasurement>(entity =>
+            {
+                entity.HasIndex(m => m.Date);
+                
+                entity.HasOne(m => m.Member)
+                    .WithMany()
+                    .HasForeignKey(m => m.MemberId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }
