@@ -101,4 +101,24 @@ namespace GymManagement.Converters
             throw new NotImplementedException();
         }
     }
+
+    /// <summary>
+    /// Converts an ID to a title string (e.g., 0 -> "Add Product", >0 -> "Edit Product").
+    /// </summary>
+    public class IdToTitleConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            var prefix = parameter?.ToString() ?? "Item";
+            if (value is int id && id > 0)
+                return $"Edit {prefix}";
+            
+            return $"Add {prefix}";
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }
