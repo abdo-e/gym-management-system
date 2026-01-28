@@ -35,6 +35,7 @@ namespace GymManagement
             services.AddScoped<IPaymentService, PaymentService>();
             services.AddScoped<IAttendanceService, AttendanceService>();
             services.AddScoped<IAdminService, AdminService>();
+            services.AddScoped<IInventoryService, InventoryService>();
 
             // ViewModels
             services.AddSingleton<MainViewModel>();
@@ -45,6 +46,7 @@ namespace GymManagement
             services.AddTransient<PaymentsViewModel>();
             services.AddTransient<AttendanceViewModel>();
             services.AddTransient<AdminsViewModel>();
+            services.AddTransient<InventoryViewModel>();
 
             // Main Window
             services.AddSingleton<MainWindow>();

@@ -17,6 +17,7 @@ namespace GymManagement.ViewModels
         private readonly PaymentsViewModel _paymentsViewModel;
         private readonly AttendanceViewModel _attendanceViewModel;
         private readonly AdminsViewModel _adminsViewModel;
+        private readonly InventoryViewModel _inventoryViewModel;
 
         private BaseViewModel? _currentView;
         private bool _isLoggedIn;
@@ -31,7 +32,8 @@ namespace GymManagement.ViewModels
             MembershipPlansViewModel plansViewModel,
             PaymentsViewModel paymentsViewModel,
             AttendanceViewModel attendanceViewModel,
-            AdminsViewModel adminsViewModel)
+            AdminsViewModel adminsViewModel,
+            InventoryViewModel inventoryViewModel)
         {
             _navigationService = navigationService;
             _authService = authService;
@@ -41,6 +43,7 @@ namespace GymManagement.ViewModels
             _paymentsViewModel = paymentsViewModel;
             _attendanceViewModel = attendanceViewModel;
             _adminsViewModel = adminsViewModel;
+            _inventoryViewModel = inventoryViewModel;
 
             // Navigation commands
             NavigateToDashboardCommand = new RelayCommand(_ => NavigateTo(_dashboardViewModel));
@@ -48,6 +51,7 @@ namespace GymManagement.ViewModels
             NavigateToPlansCommand = new RelayCommand(_ => NavigateTo(_plansViewModel));
             NavigateToPaymentsCommand = new RelayCommand(_ => NavigateTo(_paymentsViewModel));
             NavigateToAttendanceCommand = new RelayCommand(_ => NavigateTo(_attendanceViewModel));
+            NavigateToInventoryCommand = new RelayCommand(_ => NavigateTo(_inventoryViewModel));
             NavigateToAdminsCommand = new RelayCommand(_ => NavigateTo(_adminsViewModel), _ => _authService.IsAdmin);
             LogoutCommand = new RelayCommand(_ => Logout());
         }
@@ -84,6 +88,7 @@ namespace GymManagement.ViewModels
         public ICommand NavigateToPlansCommand { get; }
         public ICommand NavigateToPaymentsCommand { get; }
         public ICommand NavigateToAttendanceCommand { get; }
+        public ICommand NavigateToInventoryCommand { get; }
         public ICommand NavigateToAdminsCommand { get; }
         public ICommand LogoutCommand { get; }
 

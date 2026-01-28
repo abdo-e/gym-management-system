@@ -7,6 +7,7 @@
     <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
     <converters:RemainingDaysToColorConverter x:Key="RemainingDaysToColorConverter" />
     <converters:PaymentStatusToColorConverter x:Key="PaymentStatusToColorConverter" />
+    <converters:IdToTitleConverter x:Key="IdToTitleConverter" />
 
     <!-- Color Palette -->
     <Color x:Key="PrimaryColor">#0F172A</Color>
